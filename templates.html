@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>LIVE IP SYSTEM</title>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+<style>
+body{
+  background:#050510;
+  color:#0ff;
+  font-family:monospace;
+}
+
+.card{
+  border:1px solid #0ff;
+  padding:10px;
+  margin:10px;
+  border-radius:10px;
+}
+
+h1{
+  color:#0ff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ LIVE DASHBOARD</h1>
+<div id="logs"></div>
+
+<script>
+const socket = io();
+
+socket.on("new_log", (d)=>{
+  document.getElementById("logs").innerHTML += `
+    <div class="card">
+      IP: ${d.ip}<br>
+      Country: ${d.country}<br>
+      City: ${d.city}<br>
+      Risk: ${d.risk}<br>
+      <a target="_blank" href="https://www.google.com/maps?q=${d.lat},${d.lon}">
+        📍 Map
+      </a>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
